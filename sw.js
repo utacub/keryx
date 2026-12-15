@@ -1,4 +1,5 @@
 /* UTAC Keryx · service worker. GPL-3.0-or-later.
+   The manifest has its own absolute id (/keryx/): with a relative id every app on utacub.github.io shared the id https://utacub.github.io/, so the system mixed up the installed apps.
    Keeps the app working without a connection once it has been opened.
    The page is fetched from the network first, so a new version is used as soon as there is a connection;
    without one, the copy saved here is served. Voice downloads and other sites are not touched.

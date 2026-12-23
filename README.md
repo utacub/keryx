@@ -1,4 +1,4 @@
-# UTAC Keryx 0.8.0
+# UTAC Keryx 0.8.1
 
 Comunicador alfabètic d’UTAC amb pantalla principal fixa, panell inferior minimitzable i ajustos amb desplaçament vertical. És una aplicació web instal·lable (PWA): s’obre des de https://utacub.github.io/keryx/ i, un cop oberta, funciona sense connexió. No necessita clau d’API: només les veus d’ElevenLabs, opcionals, fan servir la clau del compte de la persona. Les descàrregues de veus i el diccionari de predicció necessiten Internet la primera vegada.
 
@@ -7,6 +7,18 @@ Comunicador alfabètic d’UTAC amb pantalla principal fixa, panell inferior min
 - Aplicació: https://utacub.github.io/keryx/ (instal·lable amb el botó de la part superior dreta).
 - Des de la 0.7.0 ja no hi ha edició d’un sol fitxer HTML: n’hi ha prou amb la instal·lació PWA (Marc, 8 de novembre de 2026). Les dades de cada navegador són independents; per traslladar frases i ajustos, feu servir Ajustos → Dades → Exportar/Importar còpia.
 - Publicació amb GitHub Pages des de la branca `main`, carpeta arrel: `index.html`, `sw.js`, `manifest.webmanifest`, `icons/` i `lex/`. `.nojekyll` evita el processament Jekyll.
+
+## Canvis de la versió 0.8.1
+
+Només canvien textos d’ajuda i d’informació; cap funció és diferent.
+
+- **Sense referències a l’HTML local**, retirat a la 0.7.0: l’ajuda de les veus en línia, la finestra de veus per descarregar, l’apartat «Fitxer local» d’Ajustos → Dades (ara «Abans de canviar de navegador») i la finestra d’Informació.
+- **Mode privat**: Informació deia que no impedeix enviar el text a les veus en línia. Ara explica que, des de la 0.8.0, per defecte parla una veu del dispositiu.
+- **Abast de la versió**: 90 frases d’exemple en sis llengües (des de la 0.7.2) i gravacions de veu pròpies (des de la 0.8.0), que ja no consten com a pendents.
+- **Llicències**: s’hi afegeix la dels continguts, CC BY-NC-SA 4.0 (`LICENSE-CONTINGUTS.md`).
+- **Ajuda de les veus del sistema, Android**: el motor gratuït de Google té veu en català, i hi ha motors comercials compatibles (Acapela TTS i Vocalizer TTS), sense cap benefici per a Keryx.
+- Les traduccions a l’eusquera, el gallec, l’anglès i el francès no les ha revisat cap persona nativa.
+- `sw.js` passa a `keryx-0.8.1`. Pedaç aplicat: `tools/patch-0.8.1/patch081.py`.
 
 ## Canvis de la versió 0.8.0
 

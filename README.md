@@ -1,4 +1,4 @@
-# UTAC Keryx 0.8.2
+# UTAC Keryx 0.8.3
 
 Comunicador alfabètic d’UTAC amb pantalla principal fixa, panell inferior minimitzable i ajustos amb desplaçament vertical. És una aplicació web instal·lable (PWA): s’obre des de https://utacub.github.io/keryx/ i, un cop oberta, funciona sense connexió. No necessita clau d’API: només les veus d’ElevenLabs, opcionals, fan servir la clau del compte de la persona. Les descàrregues de veus i el diccionari de predicció necessiten Internet la primera vegada.
 
@@ -7,6 +7,11 @@ Comunicador alfabètic d’UTAC amb pantalla principal fixa, panell inferior min
 - Aplicació: https://utacub.github.io/keryx/ (instal·lable amb el botó de la part superior dreta).
 - Des de la 0.7.0 ja no hi ha edició d’un sol fitxer HTML: n’hi ha prou amb la instal·lació PWA (Marc, 8 de novembre de 2026). Les dades de cada navegador són independents; per traslladar frases i ajustos, feu servir Ajustos → Dades → Exportar/Importar còpia.
 - Publicació amb GitHub Pages des de la branca `main`, carpeta arrel: `index.html`, `sw.js`, `manifest.webmanifest`, `icons/` i `lex/`. `.nojekyll` evita el processament Jekyll.
+
+## Canvis de la versió 0.8.3
+
+- **Videotutorial en castellà**: amb la interfície en castellà, la targeta de la finestra d’Informació obre el vídeo en castellà (https://youtu.be/J7VXmG5xfKo, uns 11 minuts) i en mostra un fotograma, `icons/tutorial-es.jpg`. Les altres llengües continuen obrint el vídeo en català.
+- `sw.js` passa a `keryx-0.8.3`. Pedaç aplicat: `tools/patch-0.8.3/patch083.py`.
 
 ## Canvis de la versió 0.8.2
 

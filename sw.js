@@ -6,8 +6,8 @@
    0.7.0: the word-prediction dictionaries (lex/<lang>.json) are saved here the first time they are fetched.
    0.7.2: the install step skips the browser's HTTP cache, and each online visit refreshes both saved copies of the page.
    0.8.0: requests to ElevenLabs (api.elevenlabs.io) are another site and are not touched; recordings and prepared audio live in IndexedDB. */
-const VERSION = 'keryx-0.8.2';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/tutorial.jpg'];
+const VERSION = 'keryx-0.8.3';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/tutorial.jpg', './icons/tutorial-es.jpg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(CORE.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));

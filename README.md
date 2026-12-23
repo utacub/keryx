@@ -1,12 +1,22 @@
-# UTAC Keryx 0.7.4
+# UTAC Keryx 0.8.0
 
-Comunicador alfabètic d’UTAC amb pantalla principal fixa, panell inferior minimitzable i ajustos amb desplaçament vertical. És una aplicació web instal·lable (PWA): s’obre des de https://utacub.github.io/keryx/ i, un cop oberta, funciona sense connexió. No necessita clau d’API. Les descàrregues de veus i el diccionari de predicció necessiten Internet la primera vegada.
+Comunicador alfabètic d’UTAC amb pantalla principal fixa, panell inferior minimitzable i ajustos amb desplaçament vertical. És una aplicació web instal·lable (PWA): s’obre des de https://utacub.github.io/keryx/ i, un cop oberta, funciona sense connexió. No necessita clau d’API: només les veus d’ElevenLabs, opcionals, fan servir la clau del compte de la persona. Les descàrregues de veus i el diccionari de predicció necessiten Internet la primera vegada.
 
 ## Aplicació web
 
 - Aplicació: https://utacub.github.io/keryx/ (instal·lable amb el botó de la part superior dreta).
 - Des de la 0.7.0 ja no hi ha edició d’un sol fitxer HTML: n’hi ha prou amb la instal·lació PWA (Marc, 8 de novembre de 2026). Les dades de cada navegador són independents; per traslladar frases i ajustos, feu servir Ajustos → Dades → Exportar/Importar còpia.
 - Publicació amb GitHub Pages des de la branca `main`, carpeta arrel: `index.html`, `sw.js`, `manifest.webmanifest`, `icons/` i `lex/`. `.nojekyll` evita el processament Jekyll.
+
+## Canvis de la versió 0.8.0
+
+- Nou botó «Veus personalitzades» a Ajustos → Veu i llengües, a la dreta de «Veus del sistema». Obre una pàgina d’informació sobre veus pròpies (message banking i voice banking), ElevenLabs, Acapela My-Own-Voice i Apple Personal Voice, amb instruccions per a la persona usuària, els familiars i els professionals, i referències en format APA. La recerca de desembre de 2026 sobre voice banking i ELA s’ha actualitzat amb fonts consultades el 23 de desembre de 2026.
+- Veu gravada per frase: a l’editor de frases es pot gravar la frase amb el micròfon (màxim 60 segons) o importar un fitxer d’àudio (màxim 10 MB). Quan Keryx ha de dir exactament aquella frase en aquella llengua, reprodueix la gravació. Les gravacions es desen en aquest navegador (IndexedDB `utac-keryx-custom-voices`), no entren a la còpia del perfil i tenen una còpia pròpia (Veus personalitzades → Còpia de les gravacions, fitxer JSON `utac-keryx-recordings`).
+- Veus d’ElevenLabs amb la clau de la persona (decisió de Marc, 23 de desembre de 2026): la clau es desa només en aquest navegador (`localStorage`, fora de les còpies) i només s’envia a `https://api.elevenlabs.io`, afegit a la CSP. Model per defecte Eleven v4 Turbo (alternativa Eleven v4), que admeten català, castellà, eusquera, gallec, anglès i francès. Les veus del compte surten al grup de veus en línia. La velocitat es limita a l’interval que accepta ElevenLabs (0,7–1,2) i el to no s’aplica.
+- Si ElevenLabs falla (sense connexió, sense crèdits, clau no vàlida, servei ocupat), el missatge es diu de seguida amb una veu del dispositiu i s’explica el motiu. Les frases desades es guarden com a àudio en aquest dispositiu i es poden preparar per endavant (ElevenLabs → Preparar les frases); després sonen sense connexió i sense gastar crèdits.
+- Nou ajust per perfil «En mode privat, parlar amb una veu del dispositiu» (actiu per defecte, decisió de Marc). També s’aplica a les veus en línia del navegador. La lectura de lletres i paraules mentre s’escriu no fa servir mai ElevenLabs.
+- Les traduccions a l’eusquera, el gallec, l’anglès i el francès dels textos nous no les ha revisat cap persona nativa. Només s’ha provat amb Chromium i amb respostes d’ElevenLabs simulades: falta una prova amb un compte real i escoltar la pronúncia catalana.
+- Pedaç aplicat: `tools/patch-0.8.0/patch080.py` (textos a `tools/patch-0.8.0/texts080.py`).
 
 ## Canvis de la versió 0.7.4
 
